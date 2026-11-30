@@ -6,7 +6,8 @@
  * registration in the USI Weather App. Receives
  * email addresses and notification preferences
  * from the Angular frontend and passes them to
- * NotificationService for processing.
+ * NotificationService for processing. Also provides
+ * REST API endpoints for managing email subscriptions.
  *
  * References:
  * Spring Framework MVC Controller Documentation:
@@ -52,10 +53,32 @@ public class NotificationController {
 
         notificationService.subscribe(request);
 
-        return ResponseEntity.status(HttpStatus.ACCEPTED)
-            .body(Map.of(
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(Map.of(
                 "message",
-                "Subscription request saved. Email verification is pending implementation."
+                "If eligible, a confirmation email will be sent."
             ));
+    }
+
+    // Confirms ownership of a subscriber's email address
+    @PostMapping("/verify")
+    public Map<String, String> verify(@RequestBody Map<String, String> request) {
+        notificationService.verify(request.get("token"));
+
+        return Map.of(
+            "message",
+            "Email subscription verified successfully."
+        );
+    }
+
+    // Removes an email subscription
+    @PostMapping("/unsubscribe")
+    public Map<String, String> unsubscribe(@RequestBody Map<String, String> request) {
+
+        notificationService.unsubscribe(request.get("token"));
+
+        return Map.of(
+            "message",
+            "Email subscription removed successfully."
+        );
     }
 }
