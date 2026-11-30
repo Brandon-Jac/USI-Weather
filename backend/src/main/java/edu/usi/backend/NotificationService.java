@@ -19,8 +19,8 @@
  *
  * AI Assistance:
  * OpenAI ChatGPT was used to assist with implementing
- * subscription registration, verification, and secure 
- * token generation and hashing.
+ * subscription registration, verification, secure 
+ * token generation and hashing, and unsubscribe functionality.
  */
 
 
@@ -46,13 +46,16 @@ import org.springframework.web.server.ResponseStatusException;
 public class NotificationService {
     private static final SecureRandom RANDOM = new SecureRandom();
 
+    private final UnsubscribeLinkService unsubscribeLinkService;
     private final SubscriberRepository subscriberRepository;
     private final EmailService emailService;
     private final String frontendUrl;
 
-    public NotificationService(SubscriberRepository subscriberRepository,
-            EmailService emailService, @Value("${app.frontend-url}") String frontendUrl) {
-
+    public NotificationService(UnsubscribeLinkService unsubscribeLinkService, 
+            SubscriberRepository subscriberRepository, EmailService emailService, 
+            @Value("${app.frontend-url}") String frontendUrl) {
+        
+        this.unsubscribeLinkService = unsubscribeLinkService;
         this.subscriberRepository = subscriberRepository;
         this.emailService = emailService;
         this.frontendUrl = frontendUrl.replaceAll("/+$", "");
@@ -156,6 +159,12 @@ public class NotificationService {
     // Removes a subscription using its unsubscribe token
     @Transactional
     public void unsubscribe(String token) {
+        // Support signed unsubscribe links from automatic notification emails
+        if (token != null && token.contains(".")) {
+            Subscriber subscriber = unsubscribeLinkService.findSubscriber(token);
+            subscriberRepository.delete(subscriber);
+            return;
+        }
 
         Subscriber subscriber = subscriberRepository
             .findByUnsubscribeTokenHash(hashToken(validateToken(token)))
