@@ -1,0 +1,156 @@
+
+/* Email confirmation and unsubscribe page */
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.action-page {
+  min-height: 100vh;
+  background: #f2f5fa;
+  color: #002856;
+}
+
+.action-header {
+  background: #002856;
+  color: white;
+  border-bottom: 6px solid #cf102d;
+  padding: 28px 24px;
+}
+
+.action-header-inner {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.university-name {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.brand-title {
+  display: inline-block;
+  margin: 9px 0;
+  color: white;
+  font-size: 34px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.action-header p {
+  margin: 0;
+  color: #dfebf6;
+  font-size: 14px;
+}
+
+.action-main {
+  min-height: calc(100vh - 172px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 38px 22px;
+}
+
+.action-card {
+  width: min(510px, 100%);
+  padding: 48px;
+  background: white;
+  border-radius: 17px;
+  box-shadow: 0 12px 45px #00285618;
+  text-align: center;
+}
+
+.action-mark {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 23px;
+  display: grid;
+  place-items: center;
+  background: #e9f4fe;
+  color: #0061ab;
+  border-radius: 18px;
+  font-size: 37px;
+}
+
+.action-eyebrow {
+  color: #cf102d;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+}
+
+.action-card h1 {
+  font-size: 30px;
+  margin: 13px 0;
+}
+
+.action-copy {
+  color: #617187;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.action-primary {
+  display: block;
+  width: 100%;
+  margin: 28px auto 16px;
+  padding: 15px 20px;
+  background: #cf102d;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action-primary:hover:not(:disabled) {
+  background: #af0c25;
+}
+
+.action-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.action-secondary {
+  display: inline-block;
+  padding: 8px;
+  color: #0061ab;
+  font-size: 13px;
+}
+
+.action-error {
+  margin-top: 20px;
+  padding: 13px;
+  background: #fff2f4;
+  color: #9d1526;
+  border-left: 4px solid #cf102d;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.action-note {
+  margin-top: 27px;
+  color: #8793a0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .action-card {
+    padding: 35px 24px;
+  }
+
+  .action-card h1 {
+    font-size: 25px;
+  }
+}
