@@ -1,0 +1,104 @@
+
+<div class="modal-background">
+
+  <div class="subscription-box">
+
+    <button class="close-button"
+            type="button"
+            (click)="dismiss()">
+      X
+    </button>
+
+    <h2>USI Weather Notifications</h2>
+
+    @if (submitted()) {
+
+      <p>
+        Your subscription request was received.
+        Please check your email for a verification link.
+      </p>
+
+      <button type="button"
+              (click)="dismiss()">
+        Close
+      </button>
+
+    } @else {
+
+      <p>
+        Sign up to receive weather alerts and
+        construction updates for USI.
+      </p>
+
+      <form #signupForm="ngForm"
+            (ngSubmit)="submit()">
+
+        <label for="email">Email Address:</label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          email
+          placeholder="Enter your email"
+        />
+
+        <p>Select the notifications you want:</p>
+
+        <label class="checkbox-label">
+          <input
+            type="checkbox"
+            name="weatherAlerts"
+            [(ngModel)]="weatherAlerts"
+          />
+          Weather Alerts
+        </label>
+
+        <label class="checkbox-label">
+          <input
+            type="checkbox"
+            name="constructionAlerts"
+            [(ngModel)]="constructionAlerts"
+          />
+          Construction Updates
+        </label>
+
+        @if (error()) {
+          <p class="error-message">
+            {{ error() }}
+          </p>
+        }
+
+        <button
+          class="subscribe-button"
+          type="submit"
+          [disabled]="submitting() ||
+                      signupForm.invalid ||
+                      (!weatherAlerts && !constructionAlerts)">
+
+          {{ submitting() ? 'Submitting...' : 'Subscribe' }}
+        </button>
+
+      </form>
+
+      <div class="other-options">
+
+        <button type="button"
+                (click)="dismiss()">
+          I've Already Signed Up
+        </button>
+
+        <button type="button"
+                (click)="dismiss()">
+          Skip
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
