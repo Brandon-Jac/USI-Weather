@@ -12,12 +12,18 @@
  *
  * Spring Data Repository Documentation:
  * https://docs.spring.io/spring-data/jpa/reference/repositories/
+ * 
+ * AI Assistance:
+ * OpenAI ChatGPT assisted with implementing repository
+ * query methods for subscription management.
  */
 
 
 package edu.usi.backend;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
 import java.util.Optional;
 
 public interface SubscriberRepository extends JpaRepository<Subscriber, Long> {
@@ -33,4 +39,9 @@ public interface SubscriberRepository extends JpaRepository<Subscriber, Long> {
     // Finds a subscriber using an unsubscribe token hash
     Optional<Subscriber> findByUnsubscribeTokenHash(String tokenHash);
 
+    // Finds verified subscribers who requested weather alerts
+    List<Subscriber> findByVerifiedTrueAndWeatherAlertsTrue();
+
+    // Finds verified subscribers who requested construction alerts
+    List<Subscriber> findByVerifiedTrueAndConstructionAlertsTrue();
 }

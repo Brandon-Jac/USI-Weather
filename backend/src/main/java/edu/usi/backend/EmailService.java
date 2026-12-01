@@ -14,7 +14,7 @@
  *
  * AI Assistance:
  * OpenAI ChatGPT assisted with integrating the Resend API
- * and generating verification and unsubscribe links.s
+ * and generating verification and unsubscribe links.
  */
 
 
@@ -67,6 +67,53 @@ public class EmailService {
                 "to", List.of(email),
                 "subject", "Confirm Your USI Weather Subscription",
                 "text", message
+            ))
+            .retrieve()
+            .toBodilessEntity();
+    }
+
+    // Sends an automatic weather or construction notification
+    public void sendNotificationEmail(Subscriber subscriber, NotificationNotice notice, String unsubscribeUrl) {
+
+        String category = notice.category().equals("WEATHER")
+            ? "Weather"
+            : "Construction";
+
+        String subject = "USI " + category + " Alert: " + notice.title();
+
+        // Limit the message length for notification emails
+        String details = notice.details();
+        if (details.length() > 3000) {
+            details = details.substring(0, 3000) + "...";
+        }
+
+        String message =
+            "USI Weather App Notification\n\n"
+            + notice.title() + "\n\n"
+            + details + "\n\n"
+            + (notice.sourceUrl().isBlank()
+                ? ""
+                : "More information: " + notice.sourceUrl() + "\n\n")
+            + "To unsubscribe from notifications, visit:\n"
+            + unsubscribeUrl + "\n\n"
+            + "This is an automated message from the USI Weather App. "
+            + "For emergencies, follow official NWS and university guidance.";
+
+        // Reusing key to help Resend avoid duplicate requests
+        String idempotencyKey = "usi-" + notice.eventKey() + "-" + subscriber.getId();
+
+        client.post()
+            .uri("/emails")
+            .header("Idempotency-Key", idempotencyKey)
+            .contentType(MediaType.APPLICATION_JSON)
+            .body(Map.of(
+                "from", fromEmail,
+                "to", List.of(subscriber.getEmail()),
+                "subject", subject,
+                "text", message,
+                "headers", Map.of(
+                    "List-Unsubscribe", "<" + unsubscribeUrl + ">"
+                )
             ))
             .retrieve()
             .toBodilessEntity();

@@ -6,7 +6,8 @@
  * for severe weather alerts and campus construction
  * updates. Stores email addresses, notification
  * preferences, verification status, and registration
- * timestamps in the PostgreSQL database.
+ * timestamps in the PostgreSQL database. Also stores 
+ * hashed verification and unsubscribe tokens.
  *
  * References:
  * Jakarta Persistence Documentation:
@@ -17,7 +18,8 @@
  *
  * AI Assistance:
  * OpenAI ChatGPT was used to assist with configuring database
- * mappings and managing registration timestamps.
+ * mappings, managing registration timestamps, the JPA
+ * entity, and subscription preferences.
  */
 
 
@@ -126,4 +128,18 @@ public class Subscriber {
         this.verificationExpiresAt = null;
     }
 
+    // Returns the subscriber's database ID
+    public Long getId() {
+        return id;
+    }
+
+    // Returns the subscriber's weather notification preference
+    public boolean isWeatherAlerts() {
+        return weatherAlerts;
+    }
+
+    // Returns the subscriber's construction notification preference
+    public boolean isConstructionAlerts() {
+        return constructionAlerts;
+    }
 }
