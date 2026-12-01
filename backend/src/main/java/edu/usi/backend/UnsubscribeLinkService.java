@@ -38,17 +38,14 @@ public class UnsubscribeLinkService {
 
     public UnsubscribeLinkService(
             SubscriberRepository subscriberRepository,
-            @Value("${notifications.unsubscribe-secret}") String secret,
+            @Value("${notifications.unsubscribe-secret:}") String configuredSecret,
             @Value("${app.frontend-url}") String frontendUrl) {
 
-        if (secret.length() < 32) {
-            throw new IllegalArgumentException(
-                "Unsubscribe secret must contain at least 32 characters"
-            );
-        }
-
         this.subscriberRepository = subscriberRepository;
-        this.secret = secret.getBytes(StandardCharsets.UTF_8);
+
+        // Load the existing secret or generate and save a new one.
+        this.secret = UnsubscribeSecretStore.loadOrCreate(configuredSecret);
+
         this.frontendUrl = frontendUrl.replaceAll("/+$", "");
     }
 
