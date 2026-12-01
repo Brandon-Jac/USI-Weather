@@ -1,0 +1,98 @@
+
+<div class="action-page">
+
+  <header class="action-header">
+    <div class="action-header-inner">
+
+      <div class="university-name">
+        UNIVERSITY OF SOUTHERN INDIANA
+      </div>
+
+      <a routerLink="/" class="brand-title">
+        USI Weather
+      </a>
+
+      <p>Campus weather, made simple.</p>
+
+    </div>
+  </header>
+
+  <main class="action-main">
+
+    <section class="action-card">
+
+      <div class="action-mark">
+        {{ complete() ? '✓' : '✉' }}
+      </div>
+
+      <span class="action-eyebrow">
+        EMAIL NOTIFICATIONS
+      </span>
+
+      @if (complete()) {
+
+        <!-- Successful action -->
+        <h1>
+          {{ action === 'verify'
+              ? 'Email confirmed!'
+              : 'Unsubscribed.' }}
+        </h1>
+
+        <p class="action-copy">
+          {{ action === 'verify'
+              ? 'Your email has been verified. You can now receive your selected notifications.'
+              : 'Your subscription has been removed. You can sign up again at any time.' }}
+        </p>
+
+        <a routerLink="/" class="action-primary">
+          Return to USI Weather
+        </a>
+
+      } @else {
+
+        <!-- Confirmation screen -->
+        <h1>
+          {{ action === 'verify'
+              ? 'Confirm your email'
+              : 'Unsubscribe from alerts' }}
+        </h1>
+
+        <p class="action-copy">
+          {{ action === 'verify'
+              ? 'Confirm your email address to activate the campus alerts you selected.'
+              : 'Are you sure you want to stop receiving USI Weather email notifications?' }}
+        </p>
+
+        @if (error()) {
+          <div class="action-error" role="alert">
+            {{ error() }}
+          </div>
+        }
+
+        <button
+          type="button"
+          class="action-primary"
+          (click)="confirm()"
+          [disabled]="processing() || !tokenAvailable()">
+
+          {{ processing()
+              ? 'Processing...'
+              : action === 'verify'
+                ? 'Confirm subscription'
+                : 'Confirm unsubscribe' }}
+        </button>
+
+        <a routerLink="/" class="action-secondary">
+          Back to weather dashboard
+        </a>
+
+      }
+
+      <div class="action-note">
+        Unofficial student project · Not an official
+        USI emergency notification service
+      </div>
+
+    </section>
+  </main>
+</div>
