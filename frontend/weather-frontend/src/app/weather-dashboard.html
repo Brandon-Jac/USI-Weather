@@ -55,9 +55,13 @@
         <div class="current-content">
 
           <div class="featured-main">
-            <span class="weather-eyebrow">
-              {{ featured.day }}'s Forecast
-            </span>
+          <span class="weather-eyebrow">
+            {{
+              featured.high == null && featured.low != null
+                ? featured.day + ' Night Forecast'
+                : featured.day + "'s Forecast"
+            }}
+          </span>
 
             <h2 class="featured-heading">
               {{ featured.conditions }}
@@ -68,12 +72,22 @@
             </p>
 
             <div class="temperature">
-              {{ featured.high == null ? '—' : featured.high + '°' }}
+              {{
+                featured.high != null
+                  ? featured.high + '°'
+                  : featured.low != null
+                    ? featured.low + '°'
+                    : '—'
+              }}
               <span class="temperature-unit">F</span>
             </div>
 
             <p class="temperature-description">
-              Forecast High Temperature
+              {{
+                featured.high == null
+                  ? 'Forecast Low Temperature'
+                  : 'Forecast High Temperature'
+              }}
             </p>
           </div>
 
@@ -206,13 +220,24 @@
             }
 
             <strong>
-              {{ day.high == null ? '—' : day.high + '°' }}
+              {{
+                day.high != null
+                  ? day.high + '°'
+                  : day.low != null
+                    ? day.low + '°'
+                    : '—'
+              }}
             </strong>
 
             <p>{{ day.conditions }}</p>
 
             <small>
-              Low {{ day.low == null ? '—' : day.low + '°' }}
+              {{
+                day.high == null
+                  ? 'Overnight Low'
+                  : 'Low'
+              }}
+              {{ day.low == null ? '—' : day.low + '°' }}
             </small>
 
           </button>
