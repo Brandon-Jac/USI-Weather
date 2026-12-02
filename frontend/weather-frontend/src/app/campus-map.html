@@ -1,0 +1,101 @@
+<section class="campus-map">
+
+	<h2>Campus Map</h2>
+
+	<p class="campus-map__description">
+		Live radar over the University of Southern Indiana campus.
+		Radar updates about every 5 minutes.
+	</p>
+
+	<!-- MAP CONTROLS -->
+	<div class="campus-map__controls">
+
+		<div class="campus-map__group" role="group" aria-label="Map style">
+			<button
+				type="button"
+				[class.active]="baseMap() === 'street'"
+				[attr.aria-pressed]="baseMap() === 'street'"
+				(click)="setBaseMap('street')">
+				Street
+			</button>
+
+			<button
+				type="button"
+				[class.active]="baseMap() === 'satellite'"
+				[attr.aria-pressed]="baseMap() === 'satellite'"
+				(click)="setBaseMap('satellite')">
+				Satellite
+			</button>
+		</div>
+
+		<button
+			type="button"
+			class="campus-map__toggle"
+			[class.active]="radarOn()"
+			[attr.aria-pressed]="radarOn()"
+			(click)="toggleRadar()">
+			Radar: {{ radarOn() ? 'On' : 'Off' }}
+		</button>
+
+		<button
+			type="button"
+			class="campus-map__toggle"
+			(click)="recenter()">
+			Re-center on USI
+		</button>
+
+	</div>
+
+	<!-- MAP -->
+	<div class="campus-map__frame">
+		<div #mapContainer class="campus-map__canvas"></div>
+
+		@if (!mapReady()) {
+			<div class="campus-map__loading" role="status">
+				Loading map...
+			</div>
+		}
+	</div>
+
+	<!-- RADAR LEGEND -->
+	<div class="campus-map__legend" aria-label="Radar intensity legend">
+		<span>Light</span>
+		<div class="campus-map__legend-bar"></div>
+		<span>Heavy</span>
+	</div>
+
+	<!-- ACTIVE ALERTS -->
+	<div class="campus-map__alerts">
+		<h3>Active Weather Alerts</h3>
+
+		@if (alertsError()) {
+			<div class="campus-map__alert-error" role="alert">
+				<p>Unable to load weather alerts.</p>
+				<button type="button" (click)="loadAlerts()">Try Again</button>
+			</div>
+		} @else if (alerts().length === 0) {
+			<p class="campus-map__no-alerts">
+				No active weather alerts for the USI campus area.
+			</p>
+		} @else {
+			@for (alert of alerts(); track alert.id) {
+				<article class="campus-map__alert">
+					<strong>{{ alert.event }}</strong>
+
+					@if (alert.severity) {
+						<span class="campus-map__severity">{{ alert.severity }}</span>
+					}
+
+					@if (alert.headline) {
+						<p>{{ alert.headline }}</p>
+					}
+
+					@if (alert.instruction) {
+						<small>{{ alert.instruction }}</small>
+					}
+				</article>
+			}
+		}
+	</div>
+
+</section>
